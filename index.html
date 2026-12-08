@@ -187,6 +187,29 @@ details[open] summary::after { transform: rotate(45deg); }
   @keyframes flip { 0% { transform: scale(.85); opacity: .3; } 60% { transform: scale(1.06); opacity: 1; } 100% { transform: none; } }
   @keyframes fade { from { opacity: 0; transform: translateY(-4px); } }
 }
+/* démo vivante en tête de page, fil des étapes, transitions */
+.anim .sheet tbody td { transition: opacity .45s var(--ease-out), background-color .5s var(--ease-out); }
+.anim .sheet tbody tr.off td { opacity: 0; }
+.anim .mail-body { min-height: 112px; transition: opacity .3s var(--ease-out); }
+.anim .mail.swap .mail-body { opacity: 0; }
+.replay { display: none; margin: 10px 0 0; padding: 4px 0; background: none; border: 0; color: var(--muted); font: 500 13px/1.4 var(--font-body); cursor: pointer; }
+.replay:hover { color: var(--ink); }
+.anim .replay { display: inline-block; }
+.steps li { position: relative; }
+.steps li::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); opacity: 0; transform-origin: left; }
+.anim .steps li::after { transition: transform .8s var(--ease-out), opacity .5s var(--ease-out); }
+.anim .steps li.on::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .anim .steps li::after { transform: scaleX(0); }
+  .anim .steps li.on::after { transform: none; }
+  .anim .hero h1, .anim .hero .lead, .anim .hero .actions, .anim .hero .who { animation: rise .6s var(--ease-out) both; }
+  .anim .hero .lead { animation-delay: .08s; }
+  .anim .hero .actions { animation-delay: .16s; }
+  .anim .hero .who { animation-delay: .24s; }
+  html { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease-out), content-visibility .35s allow-discrete; }
+  details[open]::details-content { height: auto; }
+}
 details p { margin: 0 0 22px; color: var(--muted); max-width: 40em; }
 .how { margin: 28px 0 0; padding: 0; list-style: none; counter-reset: h; }
 .how li { counter-increment: h; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 8px; margin: 0 0 14px; color: var(--muted); }
@@ -279,6 +302,7 @@ footer a { color: var(--muted); }
           <p>Bonjour Claire, je reviens vers vous au sujet du devis du 05/12. Avez-vous pu le consulter&nbsp;?</p>
         </div>
       </div>
+      <button class="replay" id="pause" type="button" aria-pressed="false">Mettre l'animation en pause</button>
     </div>
   </div>
 </section>
@@ -408,26 +432,66 @@ footer a { color: var(--muted); }
     label();
     btn.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'papier' ? 'ardoise' : 'papier';
-      root.setAttribute('data-theme', next);
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'papier' ? '#f4f0e8' : '#1b1f26');
+      function apply() {
+        root.setAttribute('data-theme', next);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'papier' ? '#f4f0e8' : '#1b1f26');
+        label();
+      }
+      if (document.startViewTransition) document.startViewTransition(apply); else apply();
       try { localStorage.setItem('theme', next); } catch (e) {}
-      label();
     });
   })();
   (function () {
     if (!('IntersectionObserver' in window)) return;
     var root = document.documentElement; root.classList.add('anim');
-    // tableau : la ligne de Claire passe d'« Accusé envoyé » à « Relance J+3 », puis la relance apparaît
-    var row = document.querySelector('.sheet tr.now'), st = row && row.querySelector('.st'), mail = document.querySelector('.mail');
-    if (row && st && mail) {
-      var final = st.textContent;
-      row.classList.add('pending'); mail.classList.add('pending');
-      st.className = 'st st-idle'; st.textContent = 'Accusé envoyé';
-      setTimeout(function () {
-        st.className = 'st st-hot flip'; st.textContent = final; row.classList.remove('pending');
-        setTimeout(function () { mail.classList.remove('pending'); }, 450);
-      }, 1300);
+    // tableau vivant : une demande arrive, une relance part, un client répond ; en boucle, avec pause
+    var rows = document.querySelectorAll('.sheet tbody tr'), mail = document.querySelector('.mail'), pause = document.getElementById('pause');
+    if (rows.length === 4 && mail && pause) {
+      var head = mail.querySelector('.mail-head span'), hour = mail.querySelector('.mail-head .num'),
+          to = mail.querySelector('.to'), text = mail.querySelector('.to + p');
+      function status(i, cls, label) {
+        var st = rows[i].querySelector('.st'); st.className = 'st ' + cls + ' flip'; st.textContent = label;
+      }
+      function focus(i) { rows.forEach(function (r, k) { r.classList.toggle('now', k === i); }); }
+      function message(h, t, who, body) {
+        mail.classList.remove('pending'); mail.classList.add('swap');
+        setTimeout(function () { head.textContent = h; hour.textContent = t; to.textContent = who; text.textContent = body; mail.classList.remove('swap'); }, 300);
+      }
+      var story = [
+        [600, function () { rows[0].classList.remove('off'); focus(0); status(0, 'st-hot', 'Nouvelle demande'); }],
+        [1500, function () { status(0, 'st-idle', 'Accusé envoyé'); message('Accusé envoyé', '18:42', 'à Julie Bernard', 'Bonjour Julie, votre demande est bien arrivée. Je vous réponds rapidement.'); }],
+        [3600, function () { focus(1); status(1, 'st-hot', 'Relance J+3'); message('Relance envoyée', '08:00', 'à Claire Rousseau', 'Bonjour Claire, je reviens vers vous au sujet du devis du 05/12. Avez-vous pu le consulter ?'); }],
+        [3800, function () { focus(2); status(2, 'st-ok', 'A répondu'); message('Réponse reçue', '11:15', 'de Thomas Lefèvre', "Bonjour, c'est d'accord pour le devis. Les relances s'arrêtent."); }],
+        [4200, function () {
+          mail.classList.add('pending'); focus(-1); rows[0].classList.add('off');
+          status(1, 'st-idle', 'Accusé envoyé'); status(2, 'st-wait', 'Relance J+7');
+        }]
+      ];
+      var step = 0, timer = null, stopped = false, visible = true;
+      function next() {
+        timer = setTimeout(function () { story[step][1](); step = (step + 1) % story.length; next(); }, story[step][0]);
+      }
+      function run() {
+        clearTimeout(timer); timer = null;
+        if (!stopped && visible && !document.hidden) next();
+      }
+      rows[0].classList.add('off'); mail.classList.add('pending'); focus(-1); status(1, 'st-idle', 'Accusé envoyé');
+      pause.addEventListener('click', function () {
+        stopped = !stopped; pause.setAttribute('aria-pressed', stopped);
+        pause.textContent = stopped ? "Relancer l'animation" : "Mettre l'animation en pause"; run();
+      });
+      document.addEventListener('visibilitychange', run);
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; run(); }).observe(document.querySelector('.stage'));
     }
+    // fil des étapes : chaque trait se dessine quand on arrive dessus
+    var lines = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var k = Array.prototype.indexOf.call(e.target.parentNode.children, e.target);
+        setTimeout(function () { e.target.classList.add('on'); }, k * 250); lines.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -20% 0px' });
+    document.querySelectorAll('.steps li').forEach(function (li) { lines.observe(li); });
     // apparition une seule fois, dans l'ordre, au défilement
     var items = document.querySelectorAll('.steps li, .how li, #tarifs .row');
     var io = new IntersectionObserver(function (es) {
