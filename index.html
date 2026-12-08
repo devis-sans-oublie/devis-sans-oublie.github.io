@@ -160,6 +160,15 @@ details[open] summary::after { transform: rotate(45deg); }
 
 /* mouvement : état final par défaut, l'animation ne s'ajoute qu'avec JS et sans « réduire les animations » */
 :root { --ease-out: cubic-bezier(.22, 1, .36, 1); }
+/* « réduire les animations » : seulement des fondus, sans déplacement */
+.anim .sheet tr.now td { transition: background-color .5s var(--ease-out); }
+.anim .sheet tr.now.pending td { background: transparent; }
+.anim .st.flip { animation: fade-only .5s var(--ease-out); }
+.anim .mail { transition: opacity .6s var(--ease-out); }
+.anim .mail.pending { opacity: 0; }
+.anim .steps li.pending, .anim .how li.pending, .anim .row.pending { opacity: 0; }
+.anim .steps li, .anim .how li, .anim .row { transition: opacity .6s var(--ease-out); }
+@keyframes fade-only { from { opacity: .2; } }
 @media (prefers-reduced-motion: no-preference) {
   .anim .sheet tbody tr { animation: rise .5s var(--ease-out) both; }
   .anim .sheet tbody tr:nth-child(1) { animation-delay: .15s; }
@@ -406,7 +415,7 @@ footer a { color: var(--muted); }
     });
   })();
   (function () {
-    if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) return;
     var root = document.documentElement; root.classList.add('anim');
     // tableau : la ligne de Claire passe d'« Accusé envoyé » à « Relance J+3 », puis la relance apparaît
     var row = document.querySelector('.sheet tr.now'), st = row && row.querySelector('.st'), mail = document.querySelector('.mail');
