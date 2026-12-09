@@ -209,9 +209,6 @@ details[open] summary::after { transform: rotate(45deg); }
   .anim .hero .lead { animation-delay: .08s; }
   .anim .hero .actions { animation-delay: .16s; }
   .anim .hero .who { animation-delay: .24s; }
-  html { interpolate-size: allow-keywords; }
-  details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease-out), content-visibility .35s allow-discrete; }
-  details[open]::details-content { height: auto; }
 }
 /* apparitions et petits gestes */
 .anim .rv { transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
@@ -424,8 +421,9 @@ footer a { color: var(--muted); }
       <p class="sub">Je m'appelle Roman Halkin, j'habite à Champs-sur-Marne. Je conçois ces outils et je les installe moi-même.</p>
     </div>
     <div>
-      <a class="phone num" href="tel:+33762232025">07 62 23 20 25</a>
+      <p class="phone">Roman Halkin</p>
       <dl class="facts">
+        <div><dt>Téléphone</dt><dd><a href="tel:+33762232025">07 62 23 20 25</a></dd></div>
         <div><dt>E-mail</dt><dd><a href="mailto:roman.halkin.d@gmail.com?subject=Demande%20de%20d%C3%A9monstration&amp;body=Bonjour%20Roman%2C%0A%0AEntreprise%20%3A%20%0AM%C3%A9tier%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0AMeilleur%20moment%20pour%20un%20appel%20de%2010%20minutes%20%3A%20">roman.halkin.d@gmail.com</a></dd></div>
         <div><dt>Zone</dt><dd>Seine-et-Marne et Île-de-France, intervention à distance</dd></div>
       </dl>
@@ -569,6 +567,24 @@ footer a { color: var(--muted); }
       });
     }, { rootMargin: '0px 0px -12% 0px' });
     items.forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight * .88) return; el.classList.add('rv', 'pending'); io.observe(el); });
+  })();
+  /* ouverture fluide des questions fréquentes (tous navigateurs) */
+  (function () {
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('details').forEach(function (d) {
+      var s = d.querySelector('summary'), anim = null;
+      s.addEventListener('click', function (e) {
+        if (!d.animate) return;
+        e.preventDefault();
+        if (anim) anim.cancel();
+        var open = d.open, from = d.offsetHeight, to;
+        if (!open) d.open = true;
+        to = open ? s.offsetHeight + d.offsetHeight - d.clientHeight : d.scrollHeight + d.offsetHeight - d.clientHeight;
+        d.style.overflow = 'hidden';
+        anim = d.animate({ height: [from + 'px', to + 'px'] }, { duration: calm ? 220 : 340, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        anim.onfinish = anim.oncancel = function () { d.open = !open; d.style.overflow = ''; anim = null; };
+      });
+    });
   })();
 </script>
 </body>
