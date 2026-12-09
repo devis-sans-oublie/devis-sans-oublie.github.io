@@ -190,7 +190,10 @@ details[open] summary::after { transform: rotate(45deg); }
 /* démo vivante en tête de page, fil des étapes, transitions */
 .anim .sheet tbody td { transition: opacity .45s var(--ease-out), background-color .5s var(--ease-out); }
 .anim .sheet tbody tr.off td { opacity: 0; }
-.anim .mail-body { min-height: 112px; transition: opacity .3s var(--ease-out); }
+.anim .sheet .st { min-width: 132px; text-align: center; }
+.anim .sheet tbody { transition: opacity .45s var(--ease-out); }
+.anim .sheet tbody.reset { opacity: 0; }
+.anim .mail-body { height: 136px; overflow: hidden; transition: opacity .3s var(--ease-out); }
 .anim .mail.swap .mail-body { opacity: 0; }
 .replay { display: none; margin: 10px 0 0; padding: 4px 0; background: none; border: 0; color: var(--muted); font: 500 13px/1.4 var(--font-body); cursor: pointer; }
 .replay:hover { color: var(--ink); }
@@ -209,6 +212,26 @@ details[open] summary::after { transform: rotate(45deg); }
   html { interpolate-size: allow-keywords; }
   details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease-out), content-visibility .35s allow-discrete; }
   details[open]::details-content { height: auto; }
+}
+/* apparitions et petits gestes */
+.anim .rv { transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+.anim .rv.pending { opacity: 0; }
+.row { transition: background-color .25s; }
+.row:hover { background-color: color-mix(in oklab, var(--paper-2) 70%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .anim .rv.pending { transform: translateY(18px); }
+  .anim .film.pending { transform: translateY(28px) scale(.96); }
+  .anim .hero h1 { animation: none; }
+  .anim .hero h1 .mot { display: inline-block; animation: rise .7s var(--ease-out) both; }
+  .anim .key:hover { transform: translateY(-2px); }
+  .anim .film .play::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--accent); animation: onde 2.4s var(--ease-out) infinite; }
+  @keyframes onde { from { opacity: .8; transform: scale(1); } 70%, to { opacity: 0; transform: scale(1.25, 1.6); } }
+  @supports (animation-timeline: scroll()) {
+    body::before { content: ""; position: fixed; z-index: 10; left: 0; top: 0; height: 3px; width: 100%; background: var(--accent); transform-origin: left; animation: avance linear both; animation-timeline: scroll(root); }
+    @keyframes avance { from { transform: scaleX(0); } }
+    .anim .hero .stage { animation: glisse linear both; animation-timeline: scroll(root); animation-range: 0 600px; }
+    @keyframes glisse { to { transform: translateY(-36px); } }
+  }
 }
 details p { margin: 0 0 22px; color: var(--muted); max-width: 40em; }
 .how { margin: 28px 0 0; padding: 0; list-style: none; counter-reset: h; }
@@ -277,7 +300,7 @@ footer a { color: var(--muted); }
       <h1>Vos devis relancés, sans y penser.</h1>
       <p class="lead">Accusé de réception, relances à J+3 et J+7, résumé chaque matin. Dans votre Gmail.</p>
       <div class="actions">
-        <a class="key key--main" href="#demo">Voir la démo, 1 min</a>
+        <a class="key key--main" href="#demo">Voir la démo, 40 s</a>
         <a class="key" href="#tarifs">190 € une fois</a>
       </div>
       <p class="who">Pour électriciens, plombiers, chauffagistes et entreprises de rénovation en Île-de-France.</p>
@@ -310,12 +333,12 @@ footer a { color: var(--muted); }
 <section class="demo" id="demo">
   <div class="wrap">
     <div>
-      <h2>La démo en une minute.</h2>
+      <h2>La démo en 40 secondes.</h2>
       <p class="sub">Une demande arrive, l'accusé part, le devis est relancé. Sur un compte de démonstration.</p>
     </div>
     <button class="film" id="video" type="button" aria-label="Lire la vidéo de démonstration">
       <span class="play"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg>Lire la démo</span>
-      <span class="cap">Devis sans oubli, 1 min, sous-titrée</span>
+      <span class="cap">Devis sans oubli, 40 s, texte à l’écran</span>
     </button>
   </div>
 </section>
@@ -417,10 +440,10 @@ footer a { color: var(--muted); }
 </footer>
 
 <script>
-  var VIDEO_ID = 'WaST0VTXPJA'; // à remplacer par la nouvelle démo
+  var VIDEO_ID = 'VXi0Ak93o7o';
   document.getElementById('video').addEventListener('click', function () {
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID + '?autoplay=1&rel=0&cc_load_policy=1&hl=fr';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID + '?autoplay=1&rel=0&hl=fr';
     f.title = 'Démonstration Devis sans oubli';
     f.allow = 'autoplay; encrypted-media; picture-in-picture';
     f.allowFullscreen = true;
@@ -453,19 +476,24 @@ footer a { color: var(--muted); }
         var st = rows[i].querySelector('.st'); st.className = 'st ' + cls + ' flip'; st.textContent = label;
       }
       function focus(i) { rows.forEach(function (r, k) { r.classList.toggle('now', k === i); }); }
+      var swapTimer = null, tbody = rows[0].parentNode;
       function message(h, t, who, body) {
-        mail.classList.remove('pending'); mail.classList.add('swap');
-        setTimeout(function () { head.textContent = h; hour.textContent = t; to.textContent = who; text.textContent = body; mail.classList.remove('swap'); }, 300);
+        function fill() { head.textContent = h; hour.textContent = t; to.textContent = who; text.textContent = body; mail.classList.remove('swap'); }
+        clearTimeout(swapTimer);
+        if (mail.classList.contains('pending')) { fill(); mail.classList.remove('pending'); return; }
+        mail.classList.add('swap'); swapTimer = setTimeout(fill, 300);
       }
       var story = [
         [600, function () { rows[0].classList.remove('off'); focus(0); status(0, 'st-hot', 'Nouvelle demande'); }],
         [1500, function () { status(0, 'st-idle', 'Accusé envoyé'); message('Accusé envoyé', '18:42', 'à Julie Bernard', 'Bonjour Julie, votre demande est bien arrivée. Je vous réponds rapidement.'); }],
         [3600, function () { focus(1); status(1, 'st-hot', 'Relance J+3'); message('Relance envoyée', '08:00', 'à Claire Rousseau', 'Bonjour Claire, je reviens vers vous au sujet du devis du 05/12. Avez-vous pu le consulter ?'); }],
-        [3800, function () { focus(2); status(2, 'st-ok', 'A répondu'); message('Réponse reçue', '11:15', 'de Thomas Lefèvre', "Bonjour, c'est d'accord pour le devis. Les relances s'arrêtent."); }],
-        [4200, function () {
-          mail.classList.add('pending'); focus(-1); rows[0].classList.add('off');
+        [3800, function () { focus(2); status(2, 'st-ok', 'A répondu'); message('Relances arrêtées', '11:15', 'de Thomas Lefèvre', "Bonjour, c'est d'accord pour le devis. Quand pouvez-vous commencer ?"); }],
+        [4200, function () { mail.classList.add('pending'); tbody.classList.add('reset'); }],
+        [550, function () {
+          focus(-1); rows[0].classList.add('off');
           status(1, 'st-idle', 'Accusé envoyé'); status(2, 'st-wait', 'Relance J+7');
-        }]
+        }],
+        [100, function () { tbody.classList.remove('reset'); }]
       ];
       var step = 0, timer = null, stopped = false, visible = true;
       function next() {
@@ -483,6 +511,23 @@ footer a { color: var(--muted); }
       document.addEventListener('visibilitychange', run);
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; run(); }).observe(document.querySelector('.stage'));
     }
+    var bouge = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    // les prix montent jusqu'à leur valeur
+    function compter(el) {
+      var fin = parseInt(el.textContent, 10), t0 = null;
+      (function tick(t) {
+        if (t0 === null && t) t0 = t;
+        var k = t0 === null ? 0 : Math.min((t - t0) / 900, 1);
+        el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3))) + ' €';
+        if (k < 1) requestAnimationFrame(tick);
+      })();
+    }
+    // titre : un mot après l'autre
+    var h1 = document.querySelector('.hero h1');
+    if (h1 && bouge) {
+      h1.setAttribute('aria-label', h1.textContent);
+      h1.innerHTML = h1.textContent.split(' ').map(function (m, i) { return '<span class="mot" aria-hidden="true" style="animation-delay:' + i * 70 + 'ms">' + m + '</span>'; }).join(' ');
+    }
     // fil des étapes : chaque trait se dessine quand on arrive dessus
     var lines = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
@@ -493,16 +538,18 @@ footer a { color: var(--muted); }
     }, { rootMargin: '0px 0px -20% 0px' });
     document.querySelectorAll('.steps li').forEach(function (li) { lines.observe(li); });
     // apparition une seule fois, dans l'ordre, au défilement
-    var items = document.querySelectorAll('.steps li, .how li, #tarifs .row');
+    var items = document.querySelectorAll('.steps li, .how li, #tarifs .row, section:not(.hero) h2, section:not(.hero) .sub, .film, .pilot, .terms, .facts div, .faq-list details, .phone');
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         var el = e.target, sibs = Array.prototype.indexOf.call(el.parentNode.children, el);
         el.style.transitionDelay = Math.min(sibs, 4) * 90 + 'ms';
         el.classList.remove('pending'); io.unobserve(el);
+        setTimeout(function () { el.style.transitionDelay = ''; }, 1200);
+        var prix = el.querySelector('.price strong'); if (prix && bouge) compter(prix);
       });
     }, { rootMargin: '0px 0px -12% 0px' });
-    items.forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight * .88) return; el.classList.add('pending'); io.observe(el); });
+    items.forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight * .88) return; el.classList.add('rv', 'pending'); io.observe(el); });
   })();
 </script>
 </body>
