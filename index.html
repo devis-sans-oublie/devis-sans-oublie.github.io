@@ -78,6 +78,8 @@ section { padding: var(--space-section) 0; border-top: 1px solid var(--rule); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 20px; }
 .word { font: 600 20px/1 var(--font-display); color: var(--ink); text-decoration: none; letter-spacing: -.02em; }
 .word:hover { color: var(--ink); }
+.word { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.word svg { width: 34px; height: 34px; flex: none; border-radius: 50%; box-shadow: 0 0 0 1px var(--line); }
 .nav nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
 .nav nav a:not(.key) { text-decoration: none; color: var(--ink-2); }
 .nav nav a:not(.key):hover { color: var(--ink); text-decoration: underline; }
@@ -279,7 +281,7 @@ footer a { color: var(--muted); }
 
 <header class="nav">
   <div class="wrap">
-    <a class="word" href="#">Roman Halkin</a>
+    <a class="word" href="#"><svg viewBox="0 0 512 512" aria-hidden="true"><circle cx="256" cy="256" r="256" fill="#26221d"/><path fill="#f1ece3" d="M324.2 356H242V321.8H263V274.1H180.5V321.8H201.5V356H119.3V321.8H140.3V195.2H119.3V161H201.5V195.2H180.5V240.2H263V195.2H242V161H324.2V195.2H303.2V321.8H324.2Z"/><path fill="#c9764f" d="M347 356V307.1H392.9V356Z"/></svg>Roman Halkin</a>
     <nav>
       <a href="#demo">Démo</a>
       <a href="#tarifs">Tarifs</a>
