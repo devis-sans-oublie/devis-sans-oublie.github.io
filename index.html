@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Devis Sans Oubli — Relance automatique des devis pour artisans du bâtiment</title>
+<title>Devis Sans Oubli — Relance de devis pour artisans</title>
 <meta name="description" content="Accusé de réception, relances des devis à J+3 et J+7, résumé chaque matin. Installé dans votre Gmail et votre Google Sheets. 190 € une fois. Île-de-France.">
 <meta name="theme-color" content="#1b1f26">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22110%22%20fill=%22%23c9764f%22/%3E%3Cg%20fill=%22%23f1ece3%22%3E%3Cpath%20transform=%22translate%2847.1%20324.1%29%20scale%280.25850%20-0.25850%29%22%20d=%22M110%20747Q188%20747%20280.5%20715.0Q373%20683%20452.5%20631.0Q532%20579%20585.5%20506.0Q639%20433%20639%20358Q639%20302%20548.5%20218.5Q458%20135%20339.0%2074.0Q220%2013%20144%2013Q127%2013%2089.5%2057.5Q52%20102%2052%20123Q52%20164%20106.5%20351.5Q161%20539%20174%20609Q138%20633%20114.0%20666.5Q90%20700%2090.0%20723.5Q90%20747%20110%20747ZM495%20386Q495%20418%20436.0%20470.5Q377%20523%20299%20558Q293%20483%20214%20237Q210%20224%20201.5%20194.5Q193%20165%20189%20155Q287%20188%20391.0%20266.5Q495%20345%20495%20386Z%22/%3E%3Cpath%20transform=%22translate%28219.3%20324.1%29%20scale%280.25850%20-0.25850%29%22%20d=%22M344%20527Q382%20527%20419.0%20482.0Q456%20437%20456%20401Q456%20377%20435%20377Q423%20377%20400.0%20386.5Q377%20396%20353.5%20396.0Q330%20396%20284.5%20380.0Q239%20364%20239%20338Q239%20328%20266.0%20309.0Q293%20290%20325.0%20270.0Q357%20250%20384.0%20214.5Q411%20179%20411.0%20137.5Q411%2096%20350.5%2054.0Q290%2012%20208.5%2012.0Q127%2012%2069.0%2049.0Q11%2086%2011.0%20125.0Q11%20164%2043%20164Q56%20164%2074%20154Q124%20125%20198.5%20125.0Q273%20125%20273.0%20145.0Q273%20165%20244.5%20189.5Q216%20214%20182.5%20235.0Q149%20256%20120.5%20286.5Q92%20317%2092%20346Q92%20400%20190.0%20463.5Q288%20527%20344%20527Z%22/%3E%3Cpath%20transform=%22translate%28340.0%20324.1%29%20scale%280.25850%20-0.25850%29%22%20d=%22M282%20436Q239%20411%20196.5%20331.0Q154%20251%20154.0%20190.5Q154%20130%20166%20114Q220%20138%20260.0%20211.0Q300%20284%20300.0%20348.0Q300%20412%20282%20436ZM155%2012Q100%2012%2060.0%2061.0Q20%20110%2020%20180Q20%20305%2097.5%20417.0Q175%20529%20251.0%20529.0Q327%20529%20379.0%20475.5Q431%20422%20431.0%20346.5Q431%20271%20395.0%20193.0Q359%20115%20294.0%2063.5Q229%2012%20155%2012Z%22/%3E%3C/g%3E%3Cpath%20d=%22M84%20388C190%20408%20330%20408%20410%20388%22%20stroke=%22%23f1ece3%22%20stroke-width=%2220%22%20fill=%22none%22%20stroke-linecap=%22round%22/%3E%3Ccircle%20cx=%22440%22%20cy=%22388%22%20r=%2222%22%20fill=%22%23f1ece3%22/%3E%3C/svg%3E">
@@ -279,7 +279,6 @@ footer a { color: var(--muted); }
   .nav nav { gap: 10px; }
   .sheet .col-trav { display: none; }
   .sheet td, .sheet th { padding-left: 14px; padding-right: 14px; }
-  .sheet-head span { display: none; }
   .steps li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .mail { margin-left: 16px; }
 }
@@ -319,12 +318,15 @@ html { scroll-behavior: smooth; }
 @media (max-width: 860px) {
   .nav .wrap { height: auto; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
   .nav nav { width: 100%; gap: 18px; font-size: 14px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding: 2px 0 6px; }
-  .nav nav a { flex: none; }
+  .nav nav a { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
   .nav .word { margin-right: auto; }
 }
 
 /* les trois offres */
 [hidden] { display: none !important; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.nav .word { min-height: 44px; }
+.replay { min-height: 44px; }
 .offre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; padding: 44px 0; border-top: 1px solid var(--line); margin-top: 28px; }
 .offre:first-of-type { margin-top: 48px; }
 .offre-n { margin: 0 0 12px; color: var(--accent); font-size: 15px; }
@@ -388,7 +390,7 @@ html { scroll-behavior: smooth; }
         </table>
       </div>
       <div class="mail" aria-label="Exemple de relance envoyée">
-        <div class="mail-head"><span>Relance envoyée</span><span class="num">08:00</span></div>
+        <div class="mail-head"><span>Relance envoyée</span><span class="num">07:30</span></div>
         <div class="mail-body">
           <p class="to">à Claire Rousseau</p>
           <p>Bonjour Claire, je reviens vers vous au sujet du devis du 05/12. Avez-vous pu le consulter&nbsp;?</p>
@@ -531,7 +533,7 @@ html { scroll-behavior: smooth; }
       <div class="bilan" aria-live="polite">
         <p>Sur un an, les devis restés sans réponse représentent environ</p>
         <strong id="estim-total">96 000 €</strong>
-        <p class="suite">Tous ne se signeront pas. Mais un seul de plus, c'est <span id="estim-un">2 000 €</span> de chiffre d'affaires, pour un outil à 190&nbsp;€ payé une fois.</p>
+        <p class="suite">Tous ne se signeront pas : c'est un ordre de grandeur, pas une promesse. Mais un seul de plus, c'est <span id="estim-un">2 000 €</span> de chiffre d'affaires, pour un outil à 190&nbsp;€ payé une fois.</p>
         <p class="fine">Estimation à partir de vos deux réponses, sans garantie de résultat. Rien n'est enregistré.</p>
       </div>
     </div>
@@ -566,7 +568,7 @@ html { scroll-behavior: smooth; }
       </div>
       <a class="key key--main" href="mailto:roman.halkin.d@gmail.com?subject=Offre%20pilote%20Devis%20sans%20oubli&amp;body=Bonjour%2C%0A%0AEntreprise%20%3A%20%0AM%C3%A9tier%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0AMeilleur%20moment%20pour%20un%20appel%20de%2010%20minutes%20%3A%20">Je suis intéressé</a>
     </div>
-    <p class="terms">Prix nets, TVA non applicable (article 293 B du CGI). Interventions à partir de janvier 2027, facture émise après l'installation.</p>
+    <p class="terms">Prix nets, TVA non applicable (article 293 B du CGI). Interventions à partir de janvier 2027, facture émise après l'installation (entreprise individuelle en cours de création). Contact : <a href="mailto:roman.halkin.d@gmail.com">roman.halkin.d@gmail.com</a> · <a href="tel:+33762232025">07&nbsp;62&nbsp;23&nbsp;20&nbsp;25</a>.</p>
   </div>
 </section>
 
@@ -582,7 +584,7 @@ html { scroll-behavior: smooth; }
     </div>
     <div class="faq-list">
       <details><summary>Faut-il changer de logiciel ?</summary><p>Non. Les outils fonctionnent dans Gmail, Google Sheets et Google Drive, que vous utilisez déjà.</p></details>
-      <details><summary>Où sont stockées mes données ?</summary><p>Dans votre compte Google. Vous lancez vous-même l'installation depuis votre compte, nous vous guidons en visio ou sur place. Un accès temporaire en Éditeur à votre tableau n'est demandé qu'en cas de besoin, puis retiré. Nous n'avons jamais accès à votre Gmail.</p></details>
+      <details><summary>Où sont stockées mes données ?</summary><p>Dans votre compte Google. Vous lancez vous-même l'installation depuis votre compte, nous vous guidons en visio ou sur place. Si vous avez besoin d'aide, nous pouvons demander un accès temporaire en Éditeur à votre tableau Google Sheets uniquement (pas à votre boîte mail), retiré ensuite. L'outil, lui, tourne dans votre compte avec les autorisations que vous acceptez vous-même à l'installation ; nous n'ouvrons jamais votre Gmail. <a href="confidentialite.html">Détail sur la confidentialité</a>.</p></details>
       <details><summary>Les messages partent-ils à mon nom ?</summary><p>Oui, depuis votre adresse, avec vos textes et votre signature.</p></details>
       <details><summary>Que couvre le suivi à 9 € par mois ?</summary><p>Les modifications de textes et de délais, et l'aide si quelque chose ne marche plus. Il est facultatif et sans engagement : sans lui, l'outil continue de tourner dans votre compte.</p></details>
       <details><summary>Mes e-mails sont-ils lus par une intelligence artificielle ?</summary><p>Pour « Devis sans oubli », non : aucun contenu de vos e-mails n'est envoyé à un service d'IA. L'outil enregistre la demande et envoie l'accusé de réception et les relances prévues, avec vos textes.</p></details>
@@ -623,7 +625,7 @@ html { scroll-behavior: smooth; }
 <footer>
   <div class="wrap">
     <p>© 2026 Devis Sans Oubli, Champs-sur-Marne (77). Entreprise individuelle en cours de création, début d'activité en janvier 2027.</p>
-    <a href="mentions-legales.html">Mentions légales</a>
+    <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a>
   </div>
 </footer>
 
@@ -723,7 +725,7 @@ html { scroll-behavior: smooth; }
       var story = [
         [600, function () { rows[0].classList.remove('off'); focus(0); status(0, 'st-hot', 'Nouvelle demande'); }],
         [1500, function () { status(0, 'st-idle', 'Accusé envoyé'); message('Accusé envoyé', '18:42', 'à Julie Bernard', 'Bonjour Julie, votre demande est bien arrivée. Je vous réponds rapidement.'); }],
-        [3600, function () { focus(1); status(1, 'st-hot', 'Relance J+3'); message('Relance envoyée', '08:00', 'à Claire Rousseau', 'Bonjour Claire, je reviens vers vous au sujet du devis du 05/12. Avez-vous pu le consulter ?'); }],
+        [3600, function () { focus(1); status(1, 'st-hot', 'Relance J+3'); message('Relance envoyée', '07:30', 'à Claire Rousseau', 'Bonjour Claire, je reviens vers vous au sujet du devis du 05/12. Avez-vous pu le consulter ?'); }],
         [3800, function () { focus(2); status(2, 'st-ok', 'A répondu'); message('Relances arrêtées', '11:15', 'de Thomas Lefèvre', "Bonjour, c'est d'accord pour le devis. Quand pouvez-vous commencer ?"); }],
         [4200, function () { mail.classList.add('pending'); tbody.classList.add('reset'); }],
         [550, function () {
