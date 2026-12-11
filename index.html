@@ -14,7 +14,7 @@
 <meta property="og:description" content="Accusé de réception, relances après 3 et 7 jours, résumé chaque matin. Dans votre Gmail et votre Google Sheets.">
 <meta property="og:url" content="https://devis-sans-oublie.github.io/">
 <link rel="canonical" href="https://devis-sans-oublie.github.io/">
-<script>(function(){var q=window.matchMedia('(prefers-color-scheme: light)'),r=document.documentElement;function a(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var t=s==='papier'||s==='ardoise'?s:'papier';r.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').setAttribute('content',t==='papier'?'#f4f0e8':'#1b1f26')}a();if(q.addEventListener)q.addEventListener('change',a)})();</script>
+<script>(function(){var q=window.matchMedia('(prefers-color-scheme: light)'),r=document.documentElement;function a(){var s=null;try{s=localStorage.getItem('theme')}catch(e){}var t=s==='papier'||s==='ardoise'?s:'papier';r.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').setAttribute('content',t==='papier'?'#f5f6f7':'#1b1f26')}a();if(q.addEventListener)q.addEventListener('change',a)})();</script>
 <style>
 /* Hallmark · theme: furrow (adapté) · palettes: ardoise (défaut) + papier · genre modern-minimal · shape: Stage · signature: le tableau des devis qui se relance seul · deal: manual */
 /* critique: un objet par écran (le tableau, la journée d'un devis, le prix), listes réglées au lieu de cartes, un seul accent, aucune étiquette en capitales */
@@ -44,15 +44,15 @@
 [data-theme="ardoise"] .word .tile { fill: #9a5233; }
 [data-theme="papier"] {
   color-scheme: light;
-  --paper: oklch(96% 0.011 85); --paper-2: oklch(99% 0.005 85); --paper-3: oklch(92% 0.016 85);
-  --ink: oklch(20% 0.008 60); --ink-2: oklch(30% 0.008 60); --muted: oklch(45% 0.012 60); --rule: oklch(87% 0.014 85);
-  --line: oklch(20% 0.008 60);
-  --accent: oklch(58% 0.15 42); --accent-ink: oklch(99% 0.005 85); --accent-soft: oklch(92% 0.04 50);
+  --paper: oklch(96% 0.003 250); --paper-2: oklch(99% 0.002 250); --paper-3: oklch(92% 0.004 250);
+  --ink: oklch(20% 0.006 260); --ink-2: oklch(30% 0.006 260); --muted: oklch(45% 0.008 260); --rule: oklch(87% 0.004 250);
+  --line: oklch(20% 0.006 260);
+  --accent: oklch(58% 0.15 42); --accent-ink: oklch(99% 0.002 250); --accent-soft: oklch(92% 0.04 50);
   --ok: oklch(44% 0.1 150); --ok-soft: oklch(93% 0.04 150);
   --wait: oklch(47% 0.09 75); --wait-soft: oklch(93% 0.05 85);
-  --grid: oklch(91% 0.013 85);
-  --scrim: oklch(20% 0.008 60);
-  --shadow: 0 1px 2px oklch(20% 0.008 60 / .08), 0 22px 40px -22px oklch(20% 0.008 60 / .35);
+  --grid: oklch(91% 0.004 250);
+  --scrim: oklch(20% 0.006 260);
+  --shadow: 0 1px 2px oklch(20% 0.006 260 / .08), 0 22px 40px -22px oklch(20% 0.006 260 / .35);
 }
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
@@ -622,7 +622,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
       var next = root.getAttribute('data-theme') === 'papier' ? 'ardoise' : 'papier';
       function apply() {
         root.setAttribute('data-theme', next);
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'papier' ? '#f4f0e8' : '#1b1f26');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'papier' ? '#f5f6f7' : '#1b1f26');
         label();
       }
       if (document.startViewTransition) document.startViewTransition(apply); else apply();
