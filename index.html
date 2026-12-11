@@ -130,6 +130,19 @@ h1 { font-size: clamp(44px, 5.6vw, 72px); line-height: 1.0; letter-spacing: -.03
 [data-theme="ardoise"] .film { color: var(--ink); }
 [data-theme="ardoise"] .film .cap { color: var(--muted); }
 .film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* un seul lecteur, la liste choisit la vidéo */
+.choix-demo { display: grid; margin-top: 28px; border-top: 1px solid var(--line); }
+.choix-demo button { display: block; width: 100%; text-align: left; padding: 14px 0 14px 16px; background: none; border: 0; border-bottom: 1px solid var(--rule); box-shadow: inset 3px 0 0 transparent; color: var(--muted); font: 400 15px/1.45 var(--font-body); cursor: pointer; transition: box-shadow .15s, background-color .15s; }
+.choix-demo button:hover { background: var(--paper-2); }
+.choix-demo b { display: block; font-weight: 500; font-size: 17px; color: var(--ink); }
+.choix-demo button[aria-pressed="true"] { background: var(--paper-2); box-shadow: inset 3px 0 0 var(--accent); }
+@media (max-width: 960px) {
+  .choix-demo { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 0; border: 0; }
+  .choix-demo button { padding: 12px 8px; text-align: center; border: 1px solid var(--rule); border-radius: var(--radius-key); box-shadow: none; }
+  .choix-demo button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: none; }
+  .choix-demo b { font-size: 15px; }
+  .choix-demo span { display: none; }
+}
 
 /* une journée de devis */
 .day .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; }
@@ -357,12 +370,16 @@ footer a { color: var(--muted); }
 <section class="demo" id="demo">
   <div class="wrap">
     <div>
-      <h2>La démo en 40 secondes.</h2>
-      <p class="sub">Une demande arrive, l'accusé part, le devis est relancé. Sur un compte de démonstration.</p>
+      <h2>Voyez-le en 40 secondes.</h2>
+      <p class="sub">Filmé sur un compte de démonstration.</p>
+      <div class="choix-demo" role="group" aria-label="Choisir la démonstration">
+        <button type="button" aria-pressed="true" data-video="VXi0Ak93o7o" data-titre="Devis sans oubli"><b>Devis sans oubli</b><span>La demande arrive, le devis est relancé.</span></button>
+        <button type="button" aria-pressed="false" data-video="QLOXD8BIOPU" data-titre="Factures → compta"><b>Factures → compta</b><span>Les factures partent chez votre comptable.</span></button>
+      </div>
     </div>
     <button class="film" id="video" type="button" aria-label="Lire la vidéo de démonstration">
       <span class="play"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg>Lire la démo</span>
-      <span class="cap">Devis sans oubli, 40 s, texte à l’écran</span>
+      <span class="cap">40 s, texte à l’écran</span>
     </button>
   </div>
 </section>
@@ -517,15 +534,27 @@ footer a { color: var(--muted); }
     document.getElementById('demande').hidden = false;
     document.querySelectorAll('a.key--main[href^="mailto:"]').forEach(function (a) { a.href = '#demande'; });
   })();
-  var VIDEO_ID = 'VXi0Ak93o7o';
-  document.getElementById('video').addEventListener('click', function () {
-    var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID + '?autoplay=1&rel=0&hl=fr';
-    f.title = 'Démonstration Devis sans oubli';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture';
-    f.allowFullscreen = true;
-    this.innerHTML = ''; this.appendChild(f); this.style.cursor = 'default';
-  }, { once: true });
+  (function () {
+    var film = document.getElementById('video'), choix = document.querySelectorAll('.choix-demo button');
+    function lire() {
+      var b = document.querySelector('.choix-demo [aria-pressed="true"]');
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0&hl=fr';
+      f.title = 'Démonstration ' + b.dataset.titre;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture';
+      f.allowFullscreen = true;
+      film.innerHTML = ''; film.appendChild(f); film.style.cursor = 'default';
+    }
+    film.addEventListener('click', lire, { once: true });
+    choix.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-pressed') === 'true' && film.querySelector('iframe')) return;
+        choix.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        film.removeEventListener('click', lire);
+        lire();
+      });
+    });
+  })();
   (function () {
     var root = document.documentElement, btn = document.getElementById('mode');
     function label() { btn.setAttribute('aria-label', root.getAttribute('data-theme') === 'papier' ? 'Passer en thème sombre' : 'Passer en thème clair'); }
