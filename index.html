@@ -278,6 +278,25 @@ footer a { color: var(--muted); }
 #demande .formbox { max-width: 760px; margin: 0 auto; }
 #demande .formlink { margin-top: 20px; }
 #demande .formnote { margin-top: 10px; font-size: 0.9em; }
+/* estimation : deux questions, un ordre de grandeur */
+#estimation .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
+#estimation fieldset { border: 0; padding: 0; margin: 0 0 28px; min-width: 0; }
+#estimation legend { padding: 0; margin: 0 0 12px; color: var(--ink); font-weight: 500; font-size: 18px; }
+.choix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.choix label { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-height: 68px; padding: 10px 6px; border: 1px solid var(--rule); border-radius: var(--radius-key); background: var(--paper-2); color: var(--ink); font-weight: 500; font-size: 16px; line-height: 1.3; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.choix label:hover { border-color: var(--muted); }
+.choix small { font-weight: 400; font-size: 14px; color: var(--muted); }
+.choix input { position: absolute; opacity: 0; pointer-events: none; }
+.choix label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+.choix label:has(input:checked) small { color: var(--ink-2); }
+.choix label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bilan { border-top: 1px solid var(--line); padding-top: 24px; }
+.bilan p { margin: 0; }
+.bilan strong { display: block; font: 600 clamp(48px, 7vw, 76px)/1.05 var(--font-display); letter-spacing: -.035em; color: var(--ink); margin: 6px 0; font-variant-numeric: tabular-nums; }
+.bilan .suite { margin: 14px 0 22px; color: var(--ink); max-width: 32em; }
+.bilan .fine { margin-top: 16px; font-size: 14px; color: var(--muted); }
+@media (max-width: 960px) { #estimation .wrap { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+@media (max-width: 480px) { .choix { grid-template-columns: minmax(0, 1fr); } .choix label { min-height: 52px; } }
 </style>
 </head>
 <body>
@@ -362,6 +381,41 @@ footer a { color: var(--muted); }
         <li><span class="when">07:30</span><div><b>Le résumé du matin</b><span>Ce qui est parti pendant la nuit, qui a répondu, quel devis reste à envoyer.</span></div></li>
       </ol>
       <p class="fine">Le client répond, la relance s'arrête d'elle-même.</p>
+    </div>
+  </div>
+</section>
+
+<section id="estimation">
+  <div class="wrap">
+    <div>
+      <h2>Que pèsent vos devis sans réponse&nbsp;?</h2>
+      <p class="sub">Deux clics pour avoir un ordre de grandeur.</p>
+    </div>
+    <div>
+      <form id="estim">
+        <fieldset>
+          <legend>Par mois, combien de devis restent sans réponse&nbsp;?</legend>
+          <div class="choix">
+            <label><input type="radio" name="n" value="2">1 ou 2<small>environ 2</small></label>
+            <label><input type="radio" name="n" value="4" checked>3 à 5<small>environ 4</small></label>
+            <label><input type="radio" name="n" value="8">Plus de 5<small>environ 8</small></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Un devis chez vous, c'est plutôt…</legend>
+          <div class="choix">
+            <label><input type="radio" name="m" value="300">Un dépannage<small>environ 300 €</small></label>
+            <label><input type="radio" name="m" value="2000" checked>Des travaux<small>environ 2 000 €</small></label>
+            <label><input type="radio" name="m" value="10000">Un gros chantier<small>environ 10 000 €</small></label>
+          </div>
+        </fieldset>
+      </form>
+      <div class="bilan" aria-live="polite">
+        <p>Sur un an, les devis restés sans réponse représentent environ</p>
+        <strong id="estim-total">96 000 €</strong>
+        <p class="suite">Tous ne se signeront pas. Mais un seul de plus, c'est <span id="estim-un">2 000 €</span> de chiffre d'affaires, pour un outil à 190&nbsp;€ payé une fois.</p>
+        <p class="fine">Estimation à partir de vos deux réponses, sans garantie de résultat. Rien n'est enregistré.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -591,6 +645,17 @@ footer a { color: var(--muted); }
         anim.onfinish = anim.oncancel = function () { d.open = !open; d.style.overflow = ''; anim = null; };
       });
     });
+  })();
+  (function () {
+    var f = document.getElementById('estim');
+    var eur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    function calc() {
+      var n = +f.elements.n.value, m = +f.elements.m.value;
+      document.getElementById('estim-total').textContent = eur.format(n * 12 * m);
+      document.getElementById('estim-un').textContent = eur.format(m);
+    }
+    f.addEventListener('change', calc);
+    calc();
   })();
 </script>
 </body>
