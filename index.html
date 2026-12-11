@@ -536,14 +536,24 @@ footer a { color: var(--muted); }
   })();
   (function () {
     var film = document.getElementById('video'), choix = document.querySelectorAll('.choix-demo button');
+    // son à 25 % au démarrage, le visiteur peut monter ensuite
+    function baisser(f) {
+      function regler() { new YT.Player(f, { events: { onReady: function (e) { e.target.setVolume(25); } } }); }
+      if (window.YT && YT.Player) return regler();
+      window.onYouTubeIframeAPIReady = function () { var x = film.querySelector('iframe'); if (x) { f = x; regler(); } };
+      if (!document.getElementById('yt-api')) {
+        var s = document.createElement('script'); s.id = 'yt-api'; s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+      }
+    }
     function lire() {
       var b = document.querySelector('.choix-demo [aria-pressed="true"]');
       var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0&hl=fr';
+      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.video + '?autoplay=1&rel=0&hl=fr&enablejsapi=1';
       f.title = 'Démonstration ' + b.dataset.titre;
       f.allow = 'autoplay; encrypted-media; picture-in-picture';
       f.allowFullscreen = true;
       film.innerHTML = ''; film.appendChild(f); film.style.cursor = 'default';
+      baisser(f);
     }
     film.addEventListener('click', lire, { once: true });
     choix.forEach(function (b) {
