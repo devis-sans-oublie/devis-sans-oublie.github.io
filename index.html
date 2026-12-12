@@ -113,8 +113,8 @@ h1 { font-size: clamp(44px, 5.6vw, 72px); line-height: 1.0; letter-spacing: -.03
 .st-hot { background: var(--accent); color: var(--accent-ink); }
 .st-ok { background: var(--ok-soft); color: var(--ok); }
 .st-idle { background: var(--paper-3); color: var(--ink-2); }
-.mail { position: absolute; right: -24px; bottom: -128px; width: 320px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line), var(--shadow);
-  background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 8px 8px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 8px 8px, var(--paper-2); }
+.mail { position: absolute; right: 0; bottom: -112px; width: 320px; border-radius: 12px; box-shadow: 0 0 0 1px var(--line), var(--shadow);
+  background: var(--paper-2); }
 .mail-head { display: flex; justify-content: space-between; align-items: center; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 11px 11px 0 0; font-size: 13px; }
 .mail-body { padding: 14px 16px 16px; font-size: 14px; line-height: 1.45; color: var(--ink); }
 .mail-body p { margin: 0 0 6px; }
@@ -123,8 +123,8 @@ h1 { font-size: clamp(44px, 5.6vw, 72px); line-height: 1.0; letter-spacing: -.03
 /* démo */
 .demo .wrap { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: end; }
 .film { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--radius-card); overflow: hidden; padding: 0; cursor: pointer; background: var(--paper-2); box-shadow: 0 0 0 1px var(--line), var(--shadow); color: var(--ink); font: inherit; }
-.film .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px 0 22px; border-radius: var(--radius-key); background: var(--accent); color: var(--accent-ink); font: 500 17px/1 var(--font-body); white-space: nowrap; transition: transform .15s ease-out; }
-.film:hover .play { transform: translate(-50%, -50%) scale(1.03); }
+.film .play { position: absolute; left: 22px; bottom: 46px; transform: none; display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px 0 22px; border-radius: var(--radius-key); background: var(--accent); color: var(--accent-ink); font: 500 17px/1 var(--font-body); white-space: nowrap; transition: transform .15s ease-out; }
+.film:hover .play { transform: scale(1.03); }
 .film .play svg { width: 14px; height: 16px; }
 .film .cap { position: absolute; left: 22px; bottom: 18px; font-size: 14px; color: var(--muted); }
 .film iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -209,7 +209,7 @@ details[open] summary::after { transform: rotate(45deg); }
 .anim .sheet .st { min-width: 132px; text-align: center; }
 .anim .sheet tbody { transition: opacity .45s var(--ease-out); }
 .anim .sheet tbody.reset { opacity: 0; }
-.anim .mail-body { height: 136px; overflow: hidden; transition: opacity .3s var(--ease-out); }
+.anim .mail-body { height: 108px; overflow: hidden; transition: opacity .3s var(--ease-out); }
 .anim .mail.swap .mail-body { opacity: 0; }
 .replay { display: none; margin: 10px 0 0; padding: 4px 0; background: none; border: 0; color: var(--muted); font: 500 13px/1.4 var(--font-body); cursor: pointer; }
 .replay:hover { color: var(--ink); }
@@ -272,9 +272,13 @@ footer a { color: var(--muted); }
   .wrap { padding: 0 20px; }
   .nav nav { gap: 10px; }
   .sheet .col-trav { display: none; }
-  .sheet td, .sheet th { padding-left: 14px; padding-right: 14px; }
+  .sheet td, .sheet th { padding-left: 12px; padding-right: 12px; }
+  .sheet table { font-size: 14px; }
+  .anim .sheet .st { min-width: 0; white-space: nowrap; font-size: 12px; padding-left: 8px; padding-right: 8px; }
   .steps li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .mail { margin-left: 16px; }
+  .film .play { left: 12px; bottom: 12px; min-height: 40px; padding: 0 16px 0 14px; font-size: 15px; }
+  .film .cap { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -358,7 +362,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 720px) {
   .nav nav a:not(.key), .nav nav a[href="#contact"] { display: none; }
   .nav .wrap { flex-wrap: nowrap; }
-  .nav nav { width: auto; padding: 0; }
+  .nav nav { width: auto; padding: 0; flex: none; }
+  .nav .wrap { gap: 10px; }
+  .nav .word { min-width: 0; font-size: 17px; margin-right: 0; }
   .nav .tel { display: inline-flex; }
   .hero { padding: 28px 0 48px; }
 }
@@ -366,6 +372,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 /* ===== v2 : graphique, rythme, détails ===== */
 ::selection { background: var(--accent); color: var(--accent-ink); }
 .hero { position: relative; isolation: isolate; padding-bottom: 150px; }
+@media (max-width: 960px) { .hero { padding-bottom: 56px; } }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px;
   -webkit-mask-image: radial-gradient(ellipse 70% 80% at 72% 40%, #000 20%, transparent 72%); mask-image: radial-gradient(ellipse 70% 80% at 72% 40%, #000 20%, transparent 72%); opacity: .8; }
@@ -433,6 +440,25 @@ footer { padding: 0; border-top: 1px solid var(--line); }
 .cartouche a { min-height: 32px; color: var(--ink-2); }
 footer .legal { padding: 16px 0 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 13px; }
 @media (max-width: 960px) { .cartouche { grid-template-columns: 1fr 1fr; border: 0; } .cartouche > div { border-bottom: 1px solid var(--rule); padding: 14px 0; } .cartouche > div:nth-child(2n) { border-right: 0; padding-left: 18px; } }
+
+/* v3 : aperçus de messages dans les cartes (remplacent les schémas dessinés) */
+.fig { margin: -28px -28px 4px; padding: 22px 22px 0; border-radius: var(--radius-card) var(--radius-card) 0 0; background: var(--paper-3); border-bottom: 1px solid var(--line); overflow: hidden; height: 196px; }
+.mini { background: var(--paper-2); border-radius: 10px 10px 0 0; box-shadow: 0 0 0 1px var(--line), 0 8px 24px -12px oklch(20% .02 250 / .25); height: 100%; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.mini-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-weight: 500; font-size: 13px; }
+.mini-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini-body { padding: 12px 14px; }
+.mini-body p { margin: 0 0 6px; }
+.mini-body .mini-meta { color: var(--muted); font-size: 12.5px; }
+.chip { font-style: normal; flex: none; font-size: 12px; padding: 3px 8px; border-radius: 6px; }
+.chip-hot { background: var(--wait-soft); color: var(--wait); }
+.chip-ok { background: var(--ok-soft); color: var(--ok); }
+.files, .stars-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.file { font-size: 12.5px; padding: 4px 9px; border-radius: 6px; background: var(--paper-3); box-shadow: 0 0 0 1px var(--line); color: var(--ink-2); }
+.stars-row > span:first-child { color: var(--accent); font-size: 18px; letter-spacing: 2px; }
+.stars-row .file { background: var(--accent); color: var(--accent-ink); box-shadow: none; margin-left: auto; }
+.cards .offre-tete { flex: 1; display: flex; flex-direction: column; }
+.cards .offre-prix { margin-top: auto; }
+@media (min-width: 961px) { .cards .offre-corps > p { min-height: 4.7em; } }
 </style>
 </head>
 <body>
@@ -507,15 +533,12 @@ footer .legal { padding: 16px 0 28px; display: flex; flex-wrap: wrap; justify-co
 
     <div class="cards">
     <article class="offre" id="devis">
-      <div class="fig" aria-hidden="true"><svg viewBox="0 0 360 150">
-  <path class="ln-soft" d="M28 78H332" />
-  <path class="ln draw" pathLength="1" d="M28 78H332" />
-  <g class="pop"><circle class="fl" cx="40" cy="78" r="9"/><text x="40" y="106" text-anchor="middle" font-size="12">Devis</text><text class="t-n" x="40" y="122" text-anchor="middle" font-size="11">J0</text></g>
-  <g class="pop"><circle class="fl-acc" cx="140" cy="78" r="9"/><text x="140" y="106" text-anchor="middle" font-size="12">Relance</text><text class="t-n" x="140" y="122" text-anchor="middle" font-size="11">J+3</text></g>
-  <g class="pop"><circle class="fl-acc" cx="240" cy="78" r="9"/><text x="240" y="106" text-anchor="middle" font-size="12">Relance</text><text class="t-n" x="240" y="122" text-anchor="middle" font-size="11">J+7</text></g>
-  <g class="pop"><rect class="fl-ok" x="290" y="66" width="52" height="24" rx="6"/><text class="tx-ok" x="316" y="82" text-anchor="middle" font-size="12">Signé</text></g>
-  <g class="pop"><path class="ln" d="M132 36h16v11h-16zM132 36l8 6 8-6" /><path class="ln" d="M232 36h16v11h-16zM232 36l8 6 8-6" /></g>
-</svg></div>
+      <div class="fig" aria-hidden="true"><div class="mini">
+  <div class="mini-bar"><span>Relance J+3</span><em class="chip chip-hot">Envoyée 07:30</em></div>
+  <div class="mini-body"><p class="mini-meta">À : Claire Rousseau</p>
+  <p><b>Votre devis du 05/12</b></p>
+  <p>Bonjour Claire, je reviens vers vous au sujet de ce devis. Avez-vous pu le consulter&nbsp;?</p></div>
+</div></div>
       <div class="offre-tete">
         <h3>Devis sans oubli</h3>
         <p class="offre-promesse">Chaque devis envoyé est relancé, jusqu'à la réponse du client.</p>
@@ -532,14 +555,12 @@ footer .legal { padding: 16px 0 28px; display: flex; flex-wrap: wrap; justify-co
     </article>
 
     <article class="offre" id="factures">
-      <div class="fig" aria-hidden="true"><svg viewBox="0 0 360 150">
-  <g class="pop"><path class="fl" d="M30 40h34l10 10v50H30z"/><path class="ln-soft" d="M38 62h28M38 72h28M38 82h18"/><text class="t-n" x="52" y="114" text-anchor="middle" font-size="11">PDF</text></g>
-  <g class="pop"><path class="fl" d="M52 30h34l10 10v50H52z" transform="translate(0 6)"/><path class="ln-soft" d="M60 62h28M60 72h28M60 82h18"/></g>
-  <path class="ln draw" pathLength="1" d="M112 76H160M152 70l8 6-8 6"/>
-  <g class="pop"><path class="fl" d="M172 52h30l8 8h58v52H172z"/><text x="196" y="94" font-size="12">Déc. 2026</text><text class="t-n" x="196" y="108" font-size="11">6 factures</text></g>
-  <path class="ln draw" pathLength="1" d="M270 80H292M286 74l6 6-6 6"/>
-  <g class="pop"><rect class="fl" x="300" y="62" width="40" height="28" rx="3"/><path class="ln" d="M300 62l20 15 20-15"/><text class="t-n" x="320" y="108" text-anchor="middle" font-size="11">le 3</text></g>
-</svg></div>
+      <div class="fig" aria-hidden="true"><div class="mini">
+  <div class="mini-bar"><span>Factures de décembre</span><em class="chip chip-ok">Envoyé le 3</em></div>
+  <div class="mini-body"><p class="mini-meta">À : votre comptable</p>
+  <p>Bonjour, voici les 6 factures du mois, avec le tableau récapitulatif.</p>
+  <p class="files"><span class="file">facture-edf.pdf</span><span class="file">point-p.pdf</span><span class="file">+ 4</span></p></div>
+</div></div>
       <div class="offre-tete">
         <h3>Factures → compta</h3>
         <p class="offre-promesse">Vos factures fournisseurs partent chez votre comptable, rangées, sans y penser.</p>
@@ -556,16 +577,12 @@ footer .legal { padding: 16px 0 28px; display: flex; flex-wrap: wrap; justify-co
     </article>
 
     <article class="offre" id="avis">
-      <div class="fig" aria-hidden="true"><svg viewBox="0 0 360 150">
-  <g class="pop"><rect class="fl" x="30" y="28" width="196" height="64" rx="10"/><path class="fl" d="M52 92l-8 14 22-14z"/><path class="ln-soft" d="M46 46h140M46 60h160M46 74h104"/></g>
-  <g>
-    <path class="star pop" d="M250 40l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>
-    <path class="star pop" d="M284 40l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>
-    <path class="star pop" d="M318 40l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>
-  </g>
-  <g><path class="star pop" d="M267 84l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/><path class="star pop" d="M301 84l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></g>
-  <text x="30" y="128" font-size="12">message court + lien vers votre fiche Google</text>
-</svg></div>
+      <div class="fig" aria-hidden="true"><div class="mini">
+  <div class="mini-bar"><span>Votre avis nous aiderait</span><em class="chip chip-ok">Chantier payé</em></div>
+  <div class="mini-body"><p class="mini-meta">À : Julie Bernard</p>
+  <p>Bonjour Julie, merci pour votre confiance. Un avis sur Google nous aiderait beaucoup&nbsp;:</p>
+  <p class="stars-row"><span>★★★★★</span><span class="file">Laisser un avis</span></p></div>
+</div></div>
       <div class="offre-tete">
         <h3>Avis après chantier</h3>
         <p class="offre-promesse">Une demande d'avis part au client dès que le chantier est terminé et payé.</p>
@@ -617,7 +634,7 @@ footer .legal { padding: 16px 0 28px; display: flex; flex-wrap: wrap; justify-co
         <h3>Deux entreprises pilotes en janvier</h3>
         <p>« Devis sans oubli » à 90&nbsp;€ au lieu de 190&nbsp;€, en échange d'un retour détaillé après un mois d'utilisation.</p>
       </div>
-      <a class="key key--main js-form" href="mailto:devissansoublie@gmail.com?subject=Offre%20pilote%20Devis%20sans%20oubli">Devenir entreprise pilote</a>
+      <a class="key key--main js-form" href="mailto:devissansoubli@gmail.com?subject=Offre%20pilote%20Devis%20sans%20oubli">Devenir entreprise pilote</a>
     </div>
     <p class="terms">Prix nets, TVA non applicable (article 293 B du CGI). Interventions à partir de janvier 2027, facture émise après l'installation.</p>
   </div>
@@ -627,7 +644,7 @@ footer .legal { padding: 16px 0 28px; display: flex; flex-wrap: wrap; justify-co
   <div class="wrap">
     <div>
       <h2>Questions</h2>
-      <aside>Une autre question&nbsp;? Appelez le <a href="tel:+33762232025">07 62 23 20 25</a> ou écrivez à <a href="mailto:devissansoublie@gmail.com">devissansoublie@gmail.com</a>. Réponse sous 48&nbsp;h ouvrées.</aside>
+      <aside>Une autre question&nbsp;? Appelez le <a href="tel:+33762232025">07 62 23 20 25</a> ou écrivez à <a href="mailto:devissansoubli@gmail.com">devissansoubli@gmail.com</a>. Réponse sous 48&nbsp;h ouvrées.</aside>
     </div>
     <div class="faq-list">
       <details><summary>Faut-il changer de logiciel ?</summary><p>Non. Les outils fonctionnent dans Gmail, Google Sheets et Google Drive, que vous utilisez déjà.</p></details>
@@ -646,12 +663,12 @@ footer .legal { padding: 16px 0 28px; display: flex; flex-wrap: wrap; justify-co
     <div>
       <h2>Parlons de vos devis.</h2>
       <p class="sub">Nous concevons ces outils et nous les installons nous-mêmes, en Seine-et-Marne. Réponse sous 48&nbsp;h ouvrées.</p>
-      <p class="formlink"><a class="key key--main js-form" href="mailto:devissansoublie@gmail.com?subject=Demande%20de%20d%C3%A9monstration&amp;body=Bonjour%2C%0A%0AEntreprise%20%3A%20%0AM%C3%A9tier%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0AMeilleur%20moment%20pour%20un%20appel%20de%2010%20minutes%20%3A%20">Demander une démonstration</a></p>
+      <p class="formlink"><a class="key key--main js-form" href="mailto:devissansoubli@gmail.com?subject=Demande%20de%20d%C3%A9monstration&amp;body=Bonjour%2C%0A%0AEntreprise%20%3A%20%0AM%C3%A9tier%20%3A%20%0AT%C3%A9l%C3%A9phone%20%3A%20%0AMeilleur%20moment%20pour%20un%20appel%20de%2010%20minutes%20%3A%20">Demander une démonstration</a></p>
     </div>
     <div>
       <dl class="facts">
         <div><dt>Téléphone</dt><dd><a href="tel:+33762232025">07 62 23 20 25</a></dd></div>
-        <div><dt>E-mail</dt><dd><a href="mailto:devissansoublie@gmail.com">devissansoublie@gmail.com</a></dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:devissansoubli@gmail.com">devissansoubli@gmail.com</a></dd></div>
         <div><dt>Zone</dt><dd>Seine-et-Marne et Île-de-France, à distance ou sur place</dd></div>
       </dl>
     </div>
@@ -787,7 +804,7 @@ footer .legal { padding: 16px 0 28px; display: flex; flex-wrap: wrap; justify-co
         clearTimeout(timer); timer = null;
         if (!stopped && visible && !document.hidden) next();
       }
-      rows[0].classList.add('off'); focus(-1); status(1, 'st-idle', 'Accusé envoyé');
+      focus(-1); status(1, 'st-idle', 'Accusé envoyé');
       pause.addEventListener('click', function () {
         stopped = !stopped; pause.setAttribute('aria-pressed', stopped);
         pause.textContent = stopped ? "Relancer l'animation" : "Mettre l'animation en pause"; run();
