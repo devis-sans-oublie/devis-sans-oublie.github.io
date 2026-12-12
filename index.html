@@ -257,7 +257,7 @@ details p { margin: 0 0 22px; color: var(--muted); max-width: 40em; }
 .facts dd { margin: 0; color: var(--ink); }
 
 footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: 14px; padding: 28px 0 40px; }
-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+
 footer p { margin: 0; }
 footer a { color: var(--muted); }
 
@@ -362,6 +362,77 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .nav .tel { display: inline-flex; }
   .hero { padding: 28px 0 48px; }
 }
+
+/* ===== v2 : graphique, rythme, détails ===== */
+::selection { background: var(--accent); color: var(--accent-ink); }
+.hero { position: relative; isolation: isolate; padding-bottom: 150px; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 32px 32px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 72% 40%, #000 20%, transparent 72%); mask-image: radial-gradient(ellipse 70% 80% at 72% 40%, #000 20%, transparent 72%); opacity: .8; }
+/* bande de preuves : quatre faits, chiffres tabulaires */
+.facts-band { padding: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
+.facts-band ul { list-style: none; margin: 0 auto; padding: 0; max-width: 1180px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.facts-band li { padding: 26px 32px 26px 0; border-right: 1px solid var(--rule); margin-left: 32px; display: grid; gap: 4px; align-content: start; }
+.facts-band li:first-child { margin-left: 32px; }
+.facts-band li:last-child { border-right: 0; }
+.facts-band b { font: 600 clamp(30px, 3.4vw, 44px)/1 var(--font-display); letter-spacing: -.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.facts-band span { font-size: 15px; color: var(--muted); }
+@media (max-width: 960px) { .facts-band ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .facts-band li { padding: 20px 16px 20px 0; margin-left: 20px; border-bottom: 1px solid var(--rule); } .facts-band li:nth-child(2n) { border-right: 0; } .facts-band li:nth-last-child(-n+2) { border-bottom: 0; } }
+/* figures des trois outils */
+.fig { margin: -28px -28px 4px; border-radius: var(--radius-card) var(--radius-card) 0 0; background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 16px 16px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 16px 16px, var(--paper-3); border-bottom: 1px solid var(--line); overflow: hidden; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig text { font-family: var(--font-body); fill: var(--ink-2); }
+.fig .t-n { font-family: var(--font-num); fill: var(--muted); }
+.fig .ln { stroke: var(--ink-2); stroke-width: 1.5; fill: none; }
+.fig .ln-soft { stroke: var(--muted); stroke-width: 1.2; fill: none; opacity: .7; }
+.fig .fl { fill: var(--paper-2); stroke: var(--ink-2); stroke-width: 1.5; }
+.fig .fl-acc { fill: var(--accent); stroke: none; }
+.fig .fl-ok { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.5; }
+.fig .tx-acc { fill: var(--accent-ink); font-weight: 500; }
+.fig .tx-ok { fill: var(--ok); font-weight: 500; }
+.fig .star { fill: var(--accent); }
+.fig .star-off { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+@media (prefers-reduced-motion: no-preference) {
+  .anim .fig .draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s var(--ease-out) .2s; }
+  .anim .fig.in .draw { stroke-dashoffset: 0; }
+  .anim .fig .pop { opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center; transition: opacity .4s var(--ease-out), transform .5s var(--ease-out); }
+  .anim .fig.in .pop { opacity: 1; transform: none; }
+  .anim .fig.in .pop:nth-of-type(1) { transition-delay: .2s; } .anim .fig.in .pop:nth-of-type(2) { transition-delay: .55s; }
+  .anim .fig.in .pop:nth-of-type(3) { transition-delay: .9s; } .anim .fig.in .pop:nth-of-type(4) { transition-delay: 1.25s; }
+  .anim .fig.in .pop:nth-of-type(5) { transition-delay: 1.6s; }
+}
+.cards .offre-promesse { min-height: 0; }
+.cards .offre { gap: 16px; transition: border-color .2s, transform .25s var(--ease-out); }
+.cards .offre:hover { border-color: var(--muted); }
+/* démo sur fond ardoise, un seul bloc sombre : la scène du film */
+.demo { background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.film .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 55%, oklch(14% .01 250 / .75)); pointer-events: none; }
+.film .play, .film .cap { z-index: 1; }
+.film .cap { color: oklch(90% .01 85); }
+/* comment ça se passe : trois durées en grand sur un fil */
+.how-row { position: relative; gap: 0; margin-top: 44px; }
+.how-row li { display: block; padding: 28px 32px 0 0; border-top: 1px solid var(--line); position: relative; }
+.how-row li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
+.how-row .big { display: block; font: 600 clamp(40px, 5vw, 64px)/1 var(--font-display); letter-spacing: -.035em; color: var(--ink); margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+.how-row .big small { font-size: .42em; letter-spacing: -.01em; color: var(--muted); font-weight: 500; margin-left: 4px; }
+.how-row li { counter-increment: none; }
+@media (max-width: 960px) { .how-row li { padding: 22px 0 22px 20px; border-top: 0; border-left: 1px solid var(--line); } .how-row li::before { top: 28px; left: -5px; } }
+/* questions : colonne gauche utile */
+.faq aside { position: sticky; top: 100px; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; max-width: 22em; }
+.faq aside a { color: var(--ink); font-weight: 500; }
+@media (max-width: 960px) { .faq aside { position: static; } }
+/* pied de page en cartouche de plan */
+footer { padding: 0; border-top: 1px solid var(--line); }
+.cartouche { display: grid; grid-template-columns: 2fr 1.2fr 1.2fr 1.6fr; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); }
+.cartouche > div { padding: 18px 22px; border-right: 1px solid var(--rule); min-width: 0; }
+.cartouche > div:last-child { border-right: 0; }
+.cartouche small { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.cartouche b { font: 600 17px/1.2 var(--font-display); color: var(--ink); }
+.cartouche span { color: var(--ink-2); font-size: 15px; }
+.cartouche a { min-height: 32px; color: var(--ink-2); }
+footer .legal { padding: 16px 0 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; font-size: 13px; }
+@media (max-width: 960px) { .cartouche { grid-template-columns: 1fr 1fr; border: 0; } .cartouche > div { border-bottom: 1px solid var(--rule); padding: 14px 0; } .cartouche > div:nth-child(2n) { border-right: 0; padding-left: 18px; } }
 </style>
 </head>
 <body>
@@ -420,6 +491,15 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   </div>
 </section>
 
+<section class="facts-band" aria-label="En chiffres">
+  <ul>
+    <li><b>1&nbsp;min</b><span>pour l'accusé de réception, de jour comme de nuit</span></li>
+    <li><b>J+3 · J+7</b><span>deux relances, jusqu'à la réponse du client</span></li>
+    <li><b>07:30</b><span>un résumé dans votre boîte, chaque matin</span></li>
+    <li><b>0</b><span>donnée chez nous : tout reste dans votre compte Google</span></li>
+  </ul>
+</section>
+
 <section class="offres" id="offres">
   <div class="wrap">
     <h2>Trois outils, dans votre Gmail.</h2>
@@ -427,6 +507,15 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
     <div class="cards">
     <article class="offre" id="devis">
+      <div class="fig" aria-hidden="true"><svg viewBox="0 0 360 150">
+  <path class="ln-soft" d="M28 78H332" />
+  <path class="ln draw" pathLength="1" d="M28 78H332" />
+  <g class="pop"><circle class="fl" cx="40" cy="78" r="9"/><text x="40" y="106" text-anchor="middle" font-size="12">Devis</text><text class="t-n" x="40" y="122" text-anchor="middle" font-size="11">J0</text></g>
+  <g class="pop"><circle class="fl-acc" cx="140" cy="78" r="9"/><text x="140" y="106" text-anchor="middle" font-size="12">Relance</text><text class="t-n" x="140" y="122" text-anchor="middle" font-size="11">J+3</text></g>
+  <g class="pop"><circle class="fl-acc" cx="240" cy="78" r="9"/><text x="240" y="106" text-anchor="middle" font-size="12">Relance</text><text class="t-n" x="240" y="122" text-anchor="middle" font-size="11">J+7</text></g>
+  <g class="pop"><rect class="fl-ok" x="290" y="66" width="52" height="24" rx="6"/><text class="tx-ok" x="316" y="82" text-anchor="middle" font-size="12">Signé</text></g>
+  <g class="pop"><path class="ln" d="M132 36h16v11h-16zM132 36l8 6 8-6" /><path class="ln" d="M232 36h16v11h-16zM232 36l8 6 8-6" /></g>
+</svg></div>
       <div class="offre-tete">
         <h3>Devis sans oubli</h3>
         <p class="offre-promesse">Chaque devis envoyé est relancé, jusqu'à la réponse du client.</p>
@@ -443,6 +532,14 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
     </article>
 
     <article class="offre" id="factures">
+      <div class="fig" aria-hidden="true"><svg viewBox="0 0 360 150">
+  <g class="pop"><path class="fl" d="M30 40h34l10 10v50H30z"/><path class="ln-soft" d="M38 62h28M38 72h28M38 82h18"/><text class="t-n" x="52" y="114" text-anchor="middle" font-size="11">PDF</text></g>
+  <g class="pop"><path class="fl" d="M52 30h34l10 10v50H52z" transform="translate(0 6)"/><path class="ln-soft" d="M60 62h28M60 72h28M60 82h18"/></g>
+  <path class="ln draw" pathLength="1" d="M112 76H160M152 70l8 6-8 6"/>
+  <g class="pop"><path class="fl" d="M172 52h30l8 8h58v52H172z"/><text x="196" y="94" font-size="12">Déc. 2026</text><text class="t-n" x="196" y="108" font-size="11">6 factures</text></g>
+  <path class="ln draw" pathLength="1" d="M270 80H292M286 74l6 6-6 6"/>
+  <g class="pop"><rect class="fl" x="300" y="62" width="40" height="28" rx="3"/><path class="ln" d="M300 62l20 15 20-15"/><text class="t-n" x="320" y="108" text-anchor="middle" font-size="11">le 3</text></g>
+</svg></div>
       <div class="offre-tete">
         <h3>Factures → compta</h3>
         <p class="offre-promesse">Vos factures fournisseurs partent chez votre comptable, rangées, sans y penser.</p>
@@ -459,6 +556,16 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
     </article>
 
     <article class="offre" id="avis">
+      <div class="fig" aria-hidden="true"><svg viewBox="0 0 360 150">
+  <g class="pop"><rect class="fl" x="30" y="28" width="196" height="64" rx="10"/><path class="fl" d="M52 92l-8 14 22-14z"/><path class="ln-soft" d="M46 46h140M46 60h160M46 74h104"/></g>
+  <g>
+    <path class="star pop" d="M250 40l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>
+    <path class="star pop" d="M284 40l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>
+    <path class="star pop" d="M318 40l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/>
+  </g>
+  <g><path class="star pop" d="M267 84l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/><path class="star pop" d="M301 84l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z"/></g>
+  <text x="30" y="128" font-size="12">message court + lien vers votre fiche Google</text>
+</svg></div>
       <div class="offre-tete">
         <h3>Avis après chantier</h3>
         <p class="offre-promesse">Une demande d'avis part au client dès que le chantier est terminé et payé.</p>
@@ -478,18 +585,19 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   </div>
 </section>
 
-<section class="demo" id="demo">
+<section class="demo" id="demo" data-theme="ardoise">
   <div class="wrap">
     <div>
       <h2>Voyez-le en 40 secondes.</h2>
       <p class="sub">Filmé sur un compte de démonstration.</p>
       <div class="choix-demo" role="group" aria-label="Choisir la démonstration">
-        <button type="button" aria-pressed="true" data-video="EsMin5DvgOo" data-titre="Devis sans oubli"><b>Devis sans oubli</b><span>La demande arrive, le devis est relancé.</span></button>
-        <button type="button" aria-pressed="false" data-video="5E-TtnSnaLc" data-titre="Factures → compta"><b>Factures → compta</b><span>Les factures partent chez votre comptable.</span></button>
-        <button type="button" aria-pressed="false" data-video="s3EpdoivVrk" data-titre="Avis après chantier"><b>Avis après chantier</b><span>La demande d'avis part au client.</span></button>
+        <button type="button" aria-pressed="true" data-video="EsMin5DvgOo" data-poster="img/poster-devis.jpg" data-titre="Devis sans oubli"><b>Devis sans oubli</b><span>La demande arrive, le devis est relancé.</span></button>
+        <button type="button" aria-pressed="false" data-video="5E-TtnSnaLc" data-poster="img/poster-factures.jpg" data-titre="Factures → compta"><b>Factures → compta</b><span>Les factures partent chez votre comptable.</span></button>
+        <button type="button" aria-pressed="false" data-video="s3EpdoivVrk" data-poster="img/poster-avis.jpg" data-titre="Avis après chantier"><b>Avis après chantier</b><span>La demande d'avis part au client.</span></button>
       </div>
     </div>
     <button class="film" id="video" type="button" aria-label="Lire la vidéo de démonstration">
+      <img class="poster" src="img/poster-devis.jpg" alt="" width="1280" height="720" decoding="async">
       <span class="play"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="currentColor"/></svg>Lire la démo</span>
       <span class="cap">40 s, texte à l’écran</span>
     </button>
@@ -500,9 +608,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   <div class="wrap">
     <h2>Comment ça se passe</h2>
     <ol class="how how-row">
-      <li><span><b>Un appel de 10 minutes.</b> Vous nous dites comment vous gérez vos devis, nous vous montrons l'outil.</span></li>
-      <li><span><b>Installation, 15 minutes.</b> Dans votre compte Google, guidée en visio ou sur place, avec vos textes et votre signature.</span></li>
-      <li><span><b>Deux semaines de rodage</b> pour ajuster les textes et les délais.</span></li>
+      <li><span class="big">10<small>min</small></span><span><b>Un appel.</b> Vous nous dites comment vous gérez vos devis, nous vous montrons l'outil.</span></li>
+      <li><span class="big">15<small>min</small></span><span><b>Installation.</b> Dans votre compte Google, guidée en visio ou sur place, avec vos textes et votre signature.</span></li>
+      <li><span class="big">2<small>semaines</small></span><span><b>Rodage</b> pour ajuster les textes et les délais.</span></li>
     </ol>
     <div class="pilot">
       <div>
@@ -519,6 +627,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   <div class="wrap">
     <div>
       <h2>Questions</h2>
+      <aside>Une autre question&nbsp;? Appelez le <a href="tel:+33762232025">07 62 23 20 25</a> ou écrivez à <a href="mailto:devissansoublie@gmail.com">devissansoublie@gmail.com</a>. Réponse sous 48&nbsp;h ouvrées.</aside>
     </div>
     <div class="faq-list">
       <details><summary>Faut-il changer de logiciel ?</summary><p>Non. Les outils fonctionnent dans Gmail, Google Sheets et Google Drive, que vous utilisez déjà.</p></details>
@@ -552,8 +661,16 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
 <footer>
   <div class="wrap">
-    <p>© 2026 Devis Sans Oubli, Champs-sur-Marne (77). Entreprise individuelle en cours de création, début d'activité en janvier 2027.</p>
-    <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a>
+    <div class="cartouche">
+      <div><small>Entreprise</small><b>Devis Sans Oubli</b></div>
+      <div><small>Lieu</small><span>Champs-sur-Marne (77)</span></div>
+      <div><small>Début d'activité</small><span>Janvier 2027</span></div>
+      <div><small>Contact</small><span><a href="tel:+33762232025">07 62 23 20 25</a></span></div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Devis Sans Oubli. Entreprise individuelle en cours de création.</p>
+      <p><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
+    </div>
   </div>
 </footer>
 
@@ -594,6 +711,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
         var s = document.createElement('script'); s.id = 'yt-api'; s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
       }
     }
+    var affiche = film.querySelector('.poster');
     function lire() {
       var b = document.querySelector('.choix-demo [aria-pressed="true"]');
       var f = document.createElement('iframe');
@@ -609,6 +727,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
       b.addEventListener('click', function () {
         if (b.getAttribute('aria-pressed') === 'true' && film.querySelector('iframe')) return;
         choix.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        if (affiche && b.dataset.poster) affiche.src = b.dataset.poster;
         film.removeEventListener('click', lire);
         lire();
       });
@@ -668,7 +787,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
         clearTimeout(timer); timer = null;
         if (!stopped && visible && !document.hidden) next();
       }
-      rows[0].classList.add('off'); mail.classList.add('pending'); focus(-1); status(1, 'st-idle', 'Accusé envoyé');
+      rows[0].classList.add('off'); focus(-1); status(1, 'st-idle', 'Accusé envoyé');
       pause.addEventListener('click', function () {
         stopped = !stopped; pause.setAttribute('aria-pressed', stopped);
         pause.textContent = stopped ? "Relancer l'animation" : "Mettre l'animation en pause"; run();
@@ -676,6 +795,9 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
       document.addEventListener('visibilitychange', run);
       new IntersectionObserver(function (es) { visible = es[0].isIntersecting; run(); }).observe(document.querySelector('.stage'));
     }
+    var figs = document.querySelectorAll('.fig');
+    var fio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); fio.unobserve(e.target); } }); }, { threshold: .5 });
+    figs.forEach(function (f) { fio.observe(f); });
     // apparition une seule fois, dans l'ordre, au défilement
     var items = document.querySelectorAll('.steps li, .how li, #tarifs .row, section:not(.hero) h2, section:not(.hero) .sub, .film, .pilot, .terms, .facts div, .faq-list details, .phone');
     var io = new IntersectionObserver(function (es) {
